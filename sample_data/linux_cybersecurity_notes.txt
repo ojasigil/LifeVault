@@ -1,0 +1,19 @@
+# Linux Troubleshooting & Cybersecurity Operations Handbook
+
+## Diagnosing Linux System & Service Issues
+When a backend server or daemon misbehaves on Linux, follow a systematic checklist:
+1. Inspect service logs with `journalctl -u <service> -n 100 --no-pager`.
+2. Check listening ports and socket states using `ss -tulpn` or `lsof -i :8000`.
+3. Verify disk space and inode exhaustion via `df -h` and `df -i`.
+4. Monitor CPU, memory, and I/O bottlenecks with `htop` and `iotop`.
+
+## Network Security & Server Hardening
+Protecting personal infrastructure and web applications requires defense in depth:
+- Firewall hygiene: Restrict inbound ports using `ufw` or `nftables`, exposing only necessary endpoints.
+- SSH hardening: Disable root password login, enforce Ed25519 key authentication, and rotate credentials.
+- Input validation & SSRF defense: Never allow user-supplied URLs to reach private RFC 1918 subnets, loopback addresses, or cloud metadata endpoints (169.254.169.254).
+- Secrets management: Store API keys in `.env` files excluded from version control with strict 0600 file permissions.
+- Prompt injection mitigation: Wrap untrusted document excerpts in explicit delimiters before passing context to language models.
+
+## Information Security Incident Triage
+When suspicious outbound traffic or anomalous processes appear, capture active connections, hash suspicious binaries with `sha256sum`, isolate the host network interface, and review authentication logs in `/var/log/auth.log`.

@@ -1,0 +1,11 @@
+# Personal Semester Budget and Cloud Infrastructure Expense Tracker
+
+## Monthly Expense Allocation
+- Housing & Utilities: $620/month (split shared apartment internet and electricity).
+- Groceries & Campus Dining: $280/month using weekly meal prep schedule.
+- Books, Courseware & Lab Supplies: $45/month average amortized across the semester.
+- Cloud & AI API Budget: $15/month cap using free tiers for Google Gemini Flash and Groq inference before upgrading.
+- Emergency Savings Transfer: $150/month automated deposit into high-yield savings account.
+
+## Cost Optimization Guidelines
+Running local Sentence Transformer models (all-MiniLM-L6-v2) on personal hardware eliminates recurring per-token embedding fees. Only short retrieved document chunks (top-5 passages) are sent to external generative AI endpoints rather than transmitting full PDFs, keeping monthly token expenditure minimal and predictable.
